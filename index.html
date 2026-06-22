@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1b2a4a" />
+<title>フリーレンの魔法水族館</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- スマホ風フレーム -->
+  <div class="phone">
+    <!-- ステータスバー -->
+    <div class="statusbar">
+      <span class="sb-time" id="sbTime">--:--</span>
+      <span class="sb-title">魔法水族館</span>
+      <span class="sb-icons">📶 🔋</span>
+    </div>
+
+    <!-- 上部HUD -->
+    <header class="hud">
+      <div class="hud-item" title="魔晶石（通貨）">
+        <span class="hud-ico">💎</span>
+        <span id="hudGems">0</span>
+      </div>
+      <div class="hud-item" title="エサ">
+        <span class="hud-ico">🍤</span>
+        <span id="hudFood">0</span>
+      </div>
+      <div class="hud-item" title="水のきれいさ">
+        <span class="hud-ico">💧</span>
+        <span id="hudClean">100%</span>
+      </div>
+    </header>
+
+    <!-- 画面エリア -->
+    <main class="screen">
+      <!-- 水槽タブ -->
+      <section class="tab active" id="tab-tank">
+        <div class="tank" id="tank">
+          <div class="bubbles" id="bubbles"></div>
+          <div class="seaweed s1"></div>
+          <div class="seaweed s2"></div>
+          <div class="seaweed s3"></div>
+          <div class="fish-layer" id="fishLayer"></div>
+          <div class="tank-floor"></div>
+        </div>
+
+        <div class="action-bar">
+          <button class="act-btn" id="btnFeed">
+            <span class="act-ico">🍤</span><span>エサやり</span>
+          </button>
+          <button class="act-btn" id="btnClean">
+            <span class="act-ico">🧹</span><span>そうじ</span>
+          </button>
+          <button class="act-btn" id="btnPet">
+            <span class="act-ico">✨</span><span>なでる</span>
+          </button>
+        </div>
+
+        <div class="fish-detail" id="fishDetail">
+          <p class="hint">魚をタップすると詳細が見られるよ。</p>
+        </div>
+      </section>
+
+      <!-- ショップタブ -->
+      <section class="tab" id="tab-shop">
+        <h2 class="tab-h">🛒 フェルンのお店</h2>
+        <p class="shop-lead" id="fernLine">「無駄づかいは、しないでくださいね。」</p>
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+
+      <!-- 図鑑タブ -->
+      <section class="tab" id="tab-dex">
+        <h2 class="tab-h">📖 魔法魚 図鑑</h2>
+        <p class="dex-progress" id="dexProgress">0 / 0 種類 発見</p>
+        <div class="dex-grid" id="dexGrid"></div>
+      </section>
+
+      <!-- なかまタブ -->
+      <section class="tab" id="tab-party">
+        <h2 class="tab-h">🧝 旅のなかま</h2>
+        <p class="shop-lead">水族館を手伝ってくれる仲間たち。クエストを進めて絆を深めよう。</p>
+        <div class="party-list" id="partyList"></div>
+      </section>
+    </main>
+
+    <!-- 下部ナビ -->
+    <nav class="navbar">
+      <button class="nav-btn active" data-tab="tank"><span>🐟</span>水槽</button>
+      <button class="nav-btn" data-tab="shop"><span>🛒</span>お店</button>
+      <button class="nav-btn" data-tab="dex"><span>📖</span>図鑑</button>
+      <button class="nav-btn" data-tab="party"><span>🧝</span>なかま</button>
+    </nav>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- モーダル -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
