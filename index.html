@@ -1,107 +1,294 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#1b2a4a" />
-<title>フリーレンの魔法水族館</title>
-<link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沖島 日帰りプラン｜琵琶湖に浮かぶ日本唯一の淡水湖有人島</title>
+<style>
+  :root{
+    --bg:#f3f7f9;
+    --paper:#ffffff;
+    --ink:#1f2d33;
+    --sub:#5b727c;
+    --accent:#0f7ea3;
+    --accent-dark:#0a5e7a;
+    --line:#dce7ec;
+    --warn-bg:#fff6e6;
+    --warn-line:#f0c674;
+    --warn-ink:#7a5410;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    color:#fff;
+    padding:64px 24px 56px;
+    text-align:center;
+    background:
+      radial-gradient(140% 120% at 50% -20%, rgba(255,255,255,.28), transparent 60%),
+      linear-gradient(160deg,#0a5e7a 0%,#0f7ea3 45%,#3fa9c9 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:-1px;height:60px;
+    background:radial-gradient(60% 100% at 50% 0,transparent 0,transparent 68%,var(--bg) 70%);
+    background-size:44px 60px;
+    opacity:.9;
+  }
+  .hero .tag{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.18em;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);
+    padding:5px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{
+    margin:0 0 10px;
+    font-size:clamp(1.8rem,5vw,2.9rem);
+    letter-spacing:.02em;
+    text-shadow:0 2px 18px rgba(0,0,0,.18);
+  }
+  .hero p{margin:0 auto;max-width:640px;font-size:1.02rem;opacity:.95;}
+
+  /* Layout */
+  .wrap{max-width:820px;margin:0 auto;padding:8px 20px 72px;}
+  section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 26px 8px;
+    margin:22px 0;
+    box-shadow:0 6px 22px rgba(15,126,163,.06);
+  }
+  section > h2{
+    margin:0 0 4px;
+    font-size:1.32rem;
+    display:flex;align-items:center;gap:.55rem;
+    padding-bottom:12px;border-bottom:2px solid var(--line);
+  }
+  section > h2 .ico{font-size:1.35rem;line-height:1;}
+  p{margin:.7em 0;}
+
+  /* Intro */
+  .lead{color:var(--sub);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;}
+  .chip{
+    font-size:.86rem;background:#eaf4f8;color:var(--accent-dark);
+    border:1px solid #cfe6ef;border-radius:999px;padding:5px 12px;
+  }
+
+  /* Table */
+  .table-scroll{overflow-x:auto;margin:8px 0 20px;}
+  table{border-collapse:collapse;width:100%;min-width:440px;font-size:.96rem;}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{background:#eef6f9;color:var(--accent-dark);font-weight:700;}
+  tbody tr:last-child td{border-bottom:none;}
+  .fare{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+
+  /* Timeline */
+  .timeline{list-style:none;margin:6px 0 18px;padding:0;position:relative;}
+  .timeline::before{
+    content:"";position:absolute;left:64px;top:6px;bottom:6px;width:2px;background:var(--line);
+  }
+  .timeline li{position:relative;display:flex;gap:18px;padding:10px 0;}
+  .timeline .time{
+    flex:0 0 56px;text-align:right;font-weight:700;color:var(--accent-dark);
+    font-variant-numeric:tabular-nums;font-size:.92rem;padding-top:2px;
+  }
+  .timeline .dot{
+    position:absolute;left:58px;top:16px;width:14px;height:14px;border-radius:50%;
+    background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent);
+  }
+  .timeline .body{flex:1;padding-left:26px;}
+  .timeline .body strong{display:block;font-size:1.02rem;}
+  .timeline .body span{color:var(--sub);font-size:.92rem;}
+
+  /* Notice */
+  .notice{
+    background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:12px;padding:14px 18px;margin:14px 0 20px;color:var(--warn-ink);
+  }
+  .notice strong{color:#8a5a00;}
+  .notice ul{margin:.4em 0;padding-left:1.2em;}
+  .notice li{margin:.3em 0;}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 20px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfdfe;}
+  .card h3{margin:0 0 6px;font-size:1.02rem;color:var(--accent-dark);}
+  .card p{margin:0;font-size:.92rem;color:var(--sub);}
+
+  /* Checklist */
+  .checklist{list-style:none;padding:0;margin:8px 0 18px;}
+  .checklist li{padding:6px 0 6px 30px;position:relative;}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:6px;
+    color:var(--accent);font-weight:800;
+  }
+
+  footer{
+    text-align:center;color:var(--sub);font-size:.85rem;padding:30px 20px 12px;
+  }
+  .src{max-width:820px;margin:0 auto;padding:0 20px;}
+  .src h2{font-size:1.05rem;color:var(--sub);}
+  .src ul{padding-left:1.1em;color:var(--sub);font-size:.9rem;}
+  .src a{color:var(--accent-dark);}
+
+  @media print{
+    body{background:#fff;}
+    .hero{background:#0f7ea3 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section{box-shadow:none;break-inside:avoid;}
+  }
+  @media (max-width:520px){
+    .timeline::before{left:52px;}
+    .timeline .dot{left:46px;}
+    .timeline .time{flex-basis:44px;}
+  }
+</style>
 </head>
 <body>
-  <!-- スマホ風フレーム -->
-  <div class="phone">
-    <!-- ステータスバー -->
-    <div class="statusbar">
-      <span class="sb-time" id="sbTime">--:--</span>
-      <span class="sb-title">魔法水族館</span>
-      <span class="sb-icons">📶 🔋</span>
+
+<header class="hero">
+  <span class="tag">SHIGA ・ LAKE BIWA</span>
+  <h1>沖島 日帰りプラン</h1>
+  <p>琵琶湖に浮かぶ、淡水湖では日本で唯一の「有人島」。<br>車の走らない漁師町で、猫と路地と湖の時間を楽しむ一日。</p>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="ico">🏝️</span>沖島ってどんな島？</h2>
+    <p class="lead">
+      琵琶湖に浮かぶ、<strong>淡水湖では日本唯一の有人島</strong>。人口約250人の小さな漁師町で、
+      島内に車道はなく、狭い路地を三輪自転車が行き交います。人懐こい猫が多く、
+      昭和の空気が残る「時間がゆっくり流れる島」として親しまれています。
+    </p>
+    <div class="chips">
+      <span class="chip">滋賀県近江八幡市</span>
+      <span class="chip">通船で約10分</span>
+      <span class="chip">日帰りOK</span>
+      <span class="chip">湖魚グルメ</span>
+      <span class="chip">猫の島</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ico">🚌</span>アクセス（往路の目安）</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>区間</th><th>手段</th><th>時間の目安</th><th>運賃</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>JR近江八幡駅 北口 → 堀切港</td>
+            <td>近江鉄道バス<br>（休暇村近江八幡行き）</td>
+            <td>約30〜40分</td>
+            <td class="fare">片道 690円</td>
+          </tr>
+          <tr>
+            <td>堀切港 ⇄ 沖島</td>
+            <td>おきしま通船</td>
+            <td>約10分</td>
+            <td class="fare">片道 500円</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- 上部HUD -->
-    <header class="hud">
-      <div class="hud-item" title="魔晶石（通貨）">
-        <span class="hud-ico">💎</span>
-        <span id="hudGems">0</span>
-      </div>
-      <div class="hud-item" title="エサ">
-        <span class="hud-ico">🍤</span>
-        <span id="hudFood">0</span>
-      </div>
-      <div class="hud-item" title="水のきれいさ">
-        <span class="hud-ico">💧</span>
-        <span id="hudClean">100%</span>
-      </div>
-    </header>
+    <div class="notice">
+      <strong>⚠ 出発前に必ずチェック</strong>
+      <ul>
+        <li><strong>堀切港・船内にトイレがありません。</strong>乗船前に済ませておきましょう。</li>
+        <li>おきしま通船には<strong>日曜・祝日運休の便</strong>があります。行く日の便を事前確認。</li>
+        <li>通船は島民の生活の足。<strong>帰りの最終便の時刻は必ずメモ</strong>を。</li>
+        <li>通船・バス・島内の店は<strong>現金のみが基本</strong>。小銭を多めに。</li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- 画面エリア -->
-    <main class="screen">
-      <!-- 水槽タブ -->
-      <section class="tab active" id="tab-tank">
-        <div class="tank" id="tank">
-          <div class="bubbles" id="bubbles"></div>
-          <div class="seaweed s1"></div>
-          <div class="seaweed s2"></div>
-          <div class="seaweed s3"></div>
-          <div class="fish-layer" id="fishLayer"></div>
-          <div class="tank-floor"></div>
-        </div>
+  <section>
+    <h2><span class="ico">🗓️</span>1日の流れ（モデルコース）</h2>
+    <ul class="timeline">
+      <li><span class="time">9:00</span><span class="dot"></span>
+        <div class="body"><strong>近江八幡駅を出発</strong><span>北口からバスで堀切港へ</span></div></li>
+      <li><span class="time">9:40</span><span class="dot"></span>
+        <div class="body"><strong>堀切港 着 → 通船で沖島へ</strong><span>約10分の船旅。トイレは乗船前に</span></div></li>
+      <li><span class="time">10:00</span><span class="dot"></span>
+        <div class="body"><strong>沖島港 着・港周辺を散策</strong><span>路地・三輪自転車・人懐こい猫たち</span></div></li>
+      <li><span class="time">10:30</span><span class="dot"></span>
+        <div class="body"><strong>頭山・展望スポットへ</strong><span>琵琶湖と対岸を一望。歩きやすい靴で軽ハイキング</span></div></li>
+      <li><span class="time">12:00</span><span class="dot"></span>
+        <div class="body"><strong>島で湖魚ランチ</strong><span>漁師めし・湖魚料理。店は少なく不定休、事前確認 or 弁当予約が安心</span></div></li>
+      <li><span class="time">13:30</span><span class="dot"></span>
+        <div class="body"><strong>レンタサイクルで島めぐり</strong><span>1周1時間弱。奥津島神社・ケンザン・蓬莱ヶ﨑</span></div></li>
+      <li><span class="time">15:00</span><span class="dot"></span>
+        <div class="body"><strong>港でのんびり・お土産</strong><span>湖魚の佃煮など。ベンチで湖を眺めて</span></div></li>
+      <li><span class="time">15:30</span><span class="dot"></span>
+        <div class="body"><strong>通船で堀切港へ → バスで近江八幡駅</strong><span>最終便に余裕を持って</span></div></li>
+    </ul>
+  </section>
 
-        <div class="action-bar">
-          <button class="act-btn" id="btnFeed">
-            <span class="act-ico">🍤</span><span>エサやり</span>
-          </button>
-          <button class="act-btn" id="btnClean">
-            <span class="act-ico">🧹</span><span>そうじ</span>
-          </button>
-          <button class="act-btn" id="btnPet">
-            <span class="act-ico">✨</span><span>なでる</span>
-          </button>
-        </div>
+  <section>
+    <h2><span class="ico">📍</span>島の見どころ</h2>
+    <div class="cards">
+      <div class="card"><h3>港と路地の風景</h3><p>湖岸に並ぶ漁師の家と、行き交う三輪自転車。島の日常そのものが見どころ。</p></div>
+      <div class="card"><h3>頭山（弁財天）</h3><p>島の高台。琵琶湖と対岸を見渡せる展望スポット。軽いハイキング向き。</p></div>
+      <div class="card"><h3>奥津島神社</h3><p>島の総鎮守。静かな参道と歴史ある社。</p></div>
+      <div class="card"><h3>湖魚グルメ</h3><p>鮒・鯉・エビなど琵琶湖の恵み。郷土料理は「湖島婦貴の会」が有名。</p></div>
+    </div>
+  </section>
 
-        <div class="fish-detail" id="fishDetail">
-          <p class="hint">魚をタップすると詳細が見られるよ。</p>
-        </div>
-      </section>
+  <section>
+    <h2><span class="ico">🎒</span>持ち物・服装のコツ</h2>
+    <ul class="checklist">
+      <li><strong>現金を多めに</strong>（通船・バス・島内は現金が基本）</li>
+      <li>歩きやすい靴（高台への軽ハイキングあり）</li>
+      <li>夏は帽子・日焼け対策・虫よけ・飲み物（自販機や店は少なめ）</li>
+      <li>昼食は事前予約が確実（飲食店は営業日が限られます）</li>
+    </ul>
+  </section>
 
-      <!-- ショップタブ -->
-      <section class="tab" id="tab-shop">
-        <h2 class="tab-h">🛒 フェルンのお店</h2>
-        <p class="shop-lead" id="fernLine">「無駄づかいは、しないでくださいね。」</p>
-        <div class="shop-grid" id="shopGrid"></div>
-      </section>
+  <section>
+    <h2><span class="ico">✨</span>プラスα</h2>
+    <p>時間に余裕があれば、帰りに<strong>近江八幡の八幡堀</strong>や<strong>ラ コリーナ近江八幡</strong>をセットに。
+       「島＋城下町散策」で、より充実した一日になります。</p>
+    <div class="notice">
+      <strong>事前に固めておきたい3点</strong>
+      <ul>
+        <li>① 行く日の通船の運航便（特に日祝運休便）</li>
+        <li>② 昼食（予約 or 弁当手配）</li>
+        <li>③ 帰りの最終便の時刻</li>
+      </ul>
+    </div>
+  </section>
 
-      <!-- 図鑑タブ -->
-      <section class="tab" id="tab-dex">
-        <h2 class="tab-h">📖 魔法魚 図鑑</h2>
-        <p class="dex-progress" id="dexProgress">0 / 0 種類 発見</p>
-        <div class="dex-grid" id="dexGrid"></div>
-      </section>
+</main>
 
-      <!-- なかまタブ -->
-      <section class="tab" id="tab-party">
-        <h2 class="tab-h">🧝 旅のなかま</h2>
-        <p class="shop-lead">水族館を手伝ってくれる仲間たち。クエストを進めて絆を深めよう。</p>
-        <div class="party-list" id="partyList"></div>
-      </section>
-    </main>
+<div class="src">
+  <h2>参考リンク</h2>
+  <ul>
+    <li><a href="https://montekite.com/ferry/">おきしまポータル（通船時刻表）</a></li>
+    <li><a href="https://www.omi8.com/city-transport/okishima">近江八幡市観光情報サイト 公式（通船・食事・宿泊）</a></li>
+    <li><a href="https://www.biwako-visitors.jp/guide/detail/145/">滋賀県公式観光サイト 沖島</a></li>
+  </ul>
+</div>
 
-    <!-- 下部ナビ -->
-    <nav class="navbar">
-      <button class="nav-btn active" data-tab="tank"><span>🐟</span>水槽</button>
-      <button class="nav-btn" data-tab="shop"><span>🛒</span>お店</button>
-      <button class="nav-btn" data-tab="dex"><span>📖</span>図鑑</button>
-      <button class="nav-btn" data-tab="party"><span>🧝</span>なかま</button>
-    </nav>
-  </div>
+<footer>
+  ※ 運賃・時刻・運航日は変更されることがあります。お出かけ前に公式サイトで最新情報をご確認ください。
+</footer>
 
-  <!-- トースト通知 -->
-  <div class="toast" id="toast"></div>
-
-  <!-- モーダル -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal"></div>
-  </div>
-
-  <script src="game.js"></script>
 </body>
 </html>
