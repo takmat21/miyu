@@ -1,0 +1,481 @@
+<title>滋賀県 市町クイズ</title>
+<style>
+  :root{
+    --bg:#eef2ea;
+    --panel:#ffffff;
+    --ink:#20302a;
+    --sub:#5c7168;
+    --faint:#8aa197;
+    --line:#dbe4da;
+    --land:#e4ecdd;
+    --land-edge:#c4d3bb;
+    --lake1:#2f8fb8;
+    --lake2:#5ab6d9;
+    --indigo:#284b6b;
+    --indigo-deep:#1a3247;
+    --ok:#3f9b6b;
+    --ok-bg:#e2f2e8;
+    --ng:#d0654f;
+    --ng-bg:#fbe6e0;
+    --amber:#d99a2b;
+    --amber-bg:#fbf0d8;
+    --shadow:rgba(40,75,107,.14);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#10171a;--panel:#182226;--ink:#e8efe9;--sub:#9db3a9;--faint:#6f857b;
+      --line:#243033;--land:#22302c;--land-edge:#33443d;
+      --lake1:#2a7ea5;--lake2:#47a7cd;--indigo:#7fb2d8;--indigo-deep:#a9cdea;
+      --ok:#5cbd88;--ok-bg:#1c3328;--ng:#e2836e;--ng-bg:#3a221d;
+      --amber:#e6b354;--amber-bg:#33290f;--shadow:rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef2ea;--panel:#fff;--ink:#20302a;--sub:#5c7168;--faint:#8aa197;--line:#dbe4da;
+    --land:#e4ecdd;--land-edge:#c4d3bb;--lake1:#2f8fb8;--lake2:#5ab6d9;--indigo:#284b6b;
+    --indigo-deep:#1a3247;--ok:#3f9b6b;--ok-bg:#e2f2e8;--ng:#d0654f;--ng-bg:#fbe6e0;
+    --amber:#d99a2b;--amber-bg:#fbf0d8;--shadow:rgba(40,75,107,.14);
+  }
+  :root[data-theme="dark"]{
+    --bg:#10171a;--panel:#182226;--ink:#e8efe9;--sub:#9db3a9;--faint:#6f857b;--line:#243033;
+    --land:#22302c;--land-edge:#33443d;--lake1:#2a7ea5;--lake2:#47a7cd;--indigo:#7fb2d8;
+    --indigo-deep:#a9cdea;--ok:#5cbd88;--ok-bg:#1c3328;--ng:#e2836e;--ng-bg:#3a221d;
+    --amber:#e6b354;--amber-bg:#33290f;--shadow:rgba(0,0,0,.4);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+  }
+  .app{max-width:480px;margin:0 auto;padding:16px 14px 40px;}
+
+  header.top{text-align:center;margin-bottom:12px;}
+  header.top h1{
+    margin:0;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    font-weight:800;font-size:1.7rem;letter-spacing:.04em;color:var(--indigo);
+  }
+  header.top p{margin:3px 0 0;color:var(--sub);font-size:.86rem;}
+
+  /* Scoreboard */
+  .scorebar{
+    display:flex;gap:8px;margin:12px 0;
+  }
+  .stat{
+    flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:8px 6px;text-align:center;box-shadow:0 2px 8px var(--shadow);
+  }
+  .stat .k{font-size:.64rem;letter-spacing:.12em;color:var(--faint);}
+  .stat .v{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .stat .v small{font-size:.7rem;color:var(--sub);font-weight:600;}
+
+  /* Prompt */
+  .prompt{
+    background:var(--indigo);color:#fff;border-radius:14px;padding:13px 16px;
+    text-align:center;min-height:58px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;box-shadow:0 4px 14px var(--shadow);
+    transition:background .25s;
+  }
+  .prompt.ok{background:var(--ok);}
+  .prompt.ng{background:var(--ng);}
+  .prompt .lead{font-size:.76rem;opacity:.9;letter-spacing:.08em;}
+  .prompt .big{font-size:1.4rem;font-weight:800;letter-spacing:.02em;}
+  .prompt .big small{font-size:.8rem;font-weight:600;opacity:.9;margin-left:4px;}
+
+  /* Map */
+  .mapwrap{
+    position:relative;width:100%;aspect-ratio:100/128;margin:12px 0;
+    background:linear-gradient(160deg,var(--panel),var(--bg));
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 6px 20px var(--shadow);
+  }
+  .mapwrap svg.lake{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+  .tile{
+    position:absolute;transform:translate(-50%,-50%);
+    background:var(--land);border:1.5px solid var(--land-edge);color:var(--ink);
+    border-radius:9px;padding:0;width:19%;height:8.6%;min-height:26px;
+    font-family:inherit;font-size:.62rem;font-weight:700;line-height:1.05;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    cursor:pointer;transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
+    box-shadow:0 1px 3px var(--shadow);color:transparent;
+  }
+  .tile .nm{pointer-events:none;padding:0 2px;}
+  .tile:hover{transform:translate(-50%,-50%) scale(1.08);z-index:5;border-color:var(--indigo);}
+  .tile:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;z-index:6;}
+  /* reveal names in study mode or once answered */
+  .tile.show,.tile.answered{color:var(--ink);}
+  .tile.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
+  .tile.ng{background:var(--ng-bg);border-color:var(--ng);color:var(--ng);}
+  .tile.target{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);
+    animation:pulse 1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--amber);}50%{box-shadow:0 0 0 4px transparent;}}
+  .tile[disabled]{cursor:default;}
+  .tile.dim{opacity:.4;}
+
+  /* Choice buttons (mode 2) */
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 0;}
+  .choices button{
+    background:var(--panel);border:1.5px solid var(--line);border-radius:11px;
+    padding:12px 8px;font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);
+    cursor:pointer;transition:transform .1s,border-color .15s,background .15s;
+    box-shadow:0 2px 6px var(--shadow);
+  }
+  .choices button:hover{border-color:var(--indigo);transform:translateY(-1px);}
+  .choices button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
+  .choices button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
+  .choices button.ng{background:var(--ng-bg);border-color:var(--ng);color:var(--ng);}
+  .choices button[disabled]{cursor:default;opacity:.9;}
+
+  /* Setup / controls */
+  .setup{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px;box-shadow:0 4px 14px var(--shadow);
+  }
+  .setup h2{margin:0 0 4px;font-size:1.05rem;color:var(--indigo);}
+  .setup p.desc{margin:0 0 14px;color:var(--sub);font-size:.86rem;}
+  .field{margin:0 0 14px;}
+  .field .lab{font-size:.74rem;letter-spacing:.06em;color:var(--faint);margin-bottom:6px;}
+  .seg{display:flex;gap:6px;}
+  .seg button{
+    flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;
+    padding:9px 6px;font-family:inherit;font-size:.86rem;font-weight:700;color:var(--sub);
+    cursor:pointer;transition:all .15s;
+  }
+  .seg button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+  .seg button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
+
+  .btn-primary{
+    display:block;width:100%;margin-top:4px;background:var(--indigo);color:#fff;border:none;
+    border-radius:12px;padding:14px;font-family:inherit;font-size:1.05rem;font-weight:800;
+    letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 14px var(--shadow);transition:transform .1s,background .15s;
+  }
+  .btn-primary:hover{background:var(--indigo-deep);}
+  .btn-primary:active{transform:translateY(1px);}
+  .btn-primary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+
+  .toolbar{display:flex;gap:8px;margin-top:10px;}
+  .toolbar button{
+    flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:11px;
+    padding:10px;font-family:inherit;font-size:.84rem;font-weight:700;color:var(--sub);
+    cursor:pointer;transition:all .15s;
+  }
+  .toolbar button:hover{border-color:var(--indigo);color:var(--indigo);}
+  .toolbar button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
+  .toolbar button[aria-pressed="true"]{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);}
+
+  /* Result modal */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(20,30,26,.55);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .modal{
+    background:var(--panel);border-radius:18px;padding:26px 22px;max-width:340px;width:100%;
+    text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .modal .medal{font-size:3rem;line-height:1;}
+  .modal h3{margin:8px 0 2px;font-size:1.3rem;color:var(--indigo);}
+  .modal .big-score{font-size:2.4rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;margin:6px 0;}
+  .modal .big-score small{font-size:1rem;color:var(--sub);}
+  .modal p{color:var(--sub);font-size:.9rem;margin:6px 0 18px;}
+
+  footer.foot{text-align:center;color:var(--faint);font-size:.74rem;margin-top:18px;line-height:1.7;}
+
+  .hidden{display:none !important;}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+
+<div class="app">
+  <header class="top">
+    <h1>滋賀県 市町クイズ</h1>
+    <p>琵琶湖をかこむ 13市＋6町＝全19市町</p>
+  </header>
+
+  <!-- SETUP -->
+  <div id="setup" class="setup">
+    <h2>ルールをえらぶ</h2>
+    <p class="desc">滋賀県の市町の位置と名前をおぼえよう。モードと範囲を選んでスタート！</p>
+
+    <div class="field">
+      <div class="lab">モード</div>
+      <div class="seg" id="segMode">
+        <button data-v="find" aria-pressed="true">地図で探す<br><span style="font-weight:400;font-size:.72rem;opacity:.85">名前→場所をタップ</span></button>
+        <button data-v="name" aria-pressed="false">名前を当てる<br><span style="font-weight:400;font-size:.72rem;opacity:.85">場所→名前を選ぶ</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lab">出題範囲</div>
+      <div class="seg" id="segScope">
+        <button data-v="city" aria-pressed="true">13市のみ</button>
+        <button data-v="all" aria-pressed="false">全19市町</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="startBtn">スタート ▶</button>
+    <div class="toolbar">
+      <button id="studyBtn" aria-pressed="false">📖 学習モード（名前を表示）</button>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="hidden">
+    <div class="scorebar">
+      <div class="stat"><div class="k">せいかい</div><div class="v"><span id="stCorrect">0</span></div></div>
+      <div class="stat"><div class="k">れんぞく</div><div class="v"><span id="stStreak">0</span></div></div>
+      <div class="stat"><div class="k">のこり</div><div class="v"><span id="stLeft">0</span><small>/<span id="stTotal">0</span></small></div></div>
+    </div>
+
+    <div class="prompt" id="prompt">
+      <span class="lead" id="promptLead">つぎの場所はどこ？</span>
+      <span class="big" id="promptBig">—</span>
+    </div>
+
+    <div class="mapwrap" id="mapwrap">
+      <svg class="lake" viewBox="0 0 100 128" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--lake2)"/>
+            <stop offset="1" stop-color="var(--lake1)"/>
+          </linearGradient>
+        </defs>
+        <path d="M46 12 C53 10 59 16 61 25 C63 33 58 38 57 45 C56 53 55 59 52 65 C50 69 51 75 52 81 C53 88 47 93 41 93 C35 93 34 85 35 79 C36 71 39 66 39 60 C39 52 36 48 35 42 C34 34 32 27 35 21 C38 15 42 13 46 12 Z"
+              fill="url(#lg)" opacity="0.92"/>
+        <path d="M43 20 C47 18 51 22 52 28 C50 30 47 29 45 32 C42 30 41 24 43 20 Z" fill="#ffffff" opacity="0.16"/>
+        <text x="47" y="52" font-size="6" fill="#ffffff" opacity="0.85"
+              font-family="'Hiragino Mincho ProN',serif" text-anchor="middle"
+              style="letter-spacing:2px">琵琶湖</text>
+      </svg>
+      <!-- tiles injected here -->
+    </div>
+
+    <div class="choices hidden" id="choices"></div>
+
+    <div class="toolbar">
+      <button id="quitBtn">■ やめる</button>
+      <button id="studyBtn2" aria-pressed="false">📖 名前表示</button>
+    </div>
+  </div>
+
+  <footer class="foot">
+    滋賀県は13市6町。位置は学習用に簡略化した模式図です。<br>
+    正確な地図・境界は自治体の公式資料をご確認ください。
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // 市町データ：x/y は模式図上の位置(%)、北が上。
+  var DATA = [
+    {n:"大津市",   y:"おおつ",       x:35, py:82, t:"市"},
+    {n:"彦根市",   y:"ひこね",       x:68, py:24, t:"市"},
+    {n:"長浜市",   y:"ながはま",     x:47, py:7,  t:"市"},
+    {n:"近江八幡市",y:"おうみはちまん",x:62, py:47, t:"市"},
+    {n:"草津市",   y:"くさつ",       x:49, py:73, t:"市"},
+    {n:"守山市",   y:"もりやま",     x:55, py:64, t:"市"},
+    {n:"栗東市",   y:"りっとう",     x:59, py:71, t:"市"},
+    {n:"甲賀市",   y:"こうか",       x:80, py:76, t:"市"},
+    {n:"野洲市",   y:"やす",         x:59, py:57, t:"市"},
+    {n:"湖南市",   y:"こなん",       x:71, py:66, t:"市"},
+    {n:"高島市",   y:"たかしま",     x:21, py:33, t:"市"},
+    {n:"東近江市", y:"ひがしおうみ", x:83, py:52, t:"市"},
+    {n:"米原市",   y:"まいばら",     x:66, py:13, t:"市"},
+    {n:"日野町",   y:"ひの",         x:76, py:62, t:"町"},
+    {n:"竜王町",   y:"りゅうおう",   x:66, py:55, t:"町"},
+    {n:"愛荘町",   y:"あいしょう",   x:75, py:41, t:"町"},
+    {n:"豊郷町",   y:"とよさと",     x:72, py:34, t:"町"},
+    {n:"甲良町",   y:"こうら",       x:80, py:38, t:"町"},
+    {n:"多賀町",   y:"たが",         x:87, py:30, t:"町"}
+  ];
+
+  var $ = function(id){return document.getElementById(id);};
+  var mode="find", scope="city", study=false;
+  var pool=[], queue=[], current=null, correct=0, streak=0, total=0, locked=false;
+  var tiles={}; // name -> element
+
+  // --- setup segmented controls ---
+  function bindSeg(el, set){
+    el.addEventListener("click", function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      Array.prototype.forEach.call(el.children,function(c){c.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      set(b.getAttribute("data-v"));
+    });
+  }
+  bindSeg($("segMode"), function(v){mode=v;});
+  bindSeg($("segScope"), function(v){scope=v;});
+
+  function toggleStudy(on){
+    study = (typeof on==="boolean")? on : !study;
+    $("studyBtn").setAttribute("aria-pressed", study?"true":"false");
+    $("studyBtn2").setAttribute("aria-pressed", study?"true":"false");
+    applyStudy();
+  }
+  $("studyBtn").addEventListener("click", function(){toggleStudy();});
+  $("studyBtn2").addEventListener("click", function(){toggleStudy();});
+
+  function applyStudy(){
+    for(var k in tiles){
+      if(study) tiles[k].classList.add("show");
+      else if(!tiles[k].classList.contains("answered")) tiles[k].classList.remove("show");
+    }
+  }
+
+  // --- build map tiles ---
+  function buildTiles(){
+    var wrap=$("mapwrap");
+    // remove old tiles (keep svg)
+    Array.prototype.slice.call(wrap.querySelectorAll(".tile")).forEach(function(t){t.remove();});
+    tiles={};
+    pool.forEach(function(item){
+      var b=document.createElement("button");
+      b.className="tile";
+      b.style.left=item.x+"%";
+      b.style.top=item.py+"%";
+      b.setAttribute("aria-label", item.n);
+      b.innerHTML='<span class="nm">'+item.n+'</span>';
+      b.addEventListener("click", function(){ onTileClick(item, b); });
+      wrap.appendChild(b);
+      tiles[item.n]=b;
+    });
+  }
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  function start(){
+    pool = DATA.filter(function(d){ return scope==="all" ? true : d.t==="市"; });
+    total = pool.length;
+    queue = shuffle(pool.slice());
+    correct=0; streak=0; locked=false;
+    $("stTotal").textContent=total;
+    $("setup").classList.add("hidden");
+    $("game").classList.remove("hidden");
+    buildTiles();
+    applyStudy();
+    $("choices").classList.toggle("hidden", mode!=="name");
+    updateScore();
+    next();
+  }
+
+  function updateScore(){
+    $("stCorrect").textContent=correct;
+    $("stStreak").textContent=streak;
+    $("stLeft").textContent=queue.length + (current?1:0);
+  }
+
+  function clearMarks(){
+    for(var k in tiles){ tiles[k].classList.remove("ok","ng","target","dim"); tiles[k].disabled=false; }
+  }
+
+  function next(){
+    locked=false;
+    clearMarks();
+    var pr=$("prompt"); pr.classList.remove("ok","ng");
+    if(queue.length===0){ current=null; finish(); return; }
+    current = queue.shift();
+    updateScore();
+    if(mode==="find"){
+      $("promptLead").textContent="つぎの場所はどこ？ タップしてね";
+      $("promptBig").innerHTML=current.n+' <small>'+current.y+'</small>';
+      $("choices").classList.add("hidden");
+    }else{
+      $("promptLead").textContent="ここは何という市町？";
+      $("promptBig").textContent="⬇ 光っている場所";
+      // highlight target on map, dim others
+      for(var k in tiles){ if(k!==current.n) tiles[k].classList.add("dim"); tiles[k].disabled=true; }
+      tiles[current.n].classList.add("target");
+      renderChoices();
+    }
+  }
+
+  function renderChoices(){
+    var wrap=$("choices"); wrap.innerHTML=""; wrap.classList.remove("hidden");
+    var opts=[current];
+    var others=shuffle(pool.filter(function(d){return d.n!==current.n;})).slice(0,3);
+    opts=shuffle(opts.concat(others));
+    opts.forEach(function(o){
+      var b=document.createElement("button");
+      b.textContent=o.n;
+      b.addEventListener("click", function(){ onChoice(o, b); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function reveal(item){
+    var t=tiles[item.n];
+    t.classList.add("answered","show");
+  }
+
+  function markPrompt(good){
+    var pr=$("prompt");
+    pr.classList.add(good?"ok":"ng");
+    $("promptLead").textContent=good?"せいかい！":"ざんねん…";
+    $("promptBig").innerHTML=current.n+' <small>'+current.y+'</small>';
+  }
+
+  function onTileClick(item, el){
+    if(mode!=="find"||locked||current===null) return;
+    locked=true;
+    var good = item.n===current.n;
+    if(good){ el.classList.add("ok"); correct++; streak++; }
+    else{ el.classList.add("ng"); tiles[current.n].classList.add("target"); streak=0; }
+    reveal(current);
+    markPrompt(good);
+    updateScore();
+    setTimeout(next, good?650:1250);
+  }
+
+  function onChoice(opt, el){
+    if(mode!=="name"||locked||current===null) return;
+    locked=true;
+    var good = opt.n===current.n;
+    var btns=$("choices").children;
+    Array.prototype.forEach.call(btns,function(b){
+      b.disabled=true;
+      if(b.textContent===current.n) b.classList.add("ok");
+    });
+    if(!good){ el.classList.add("ng"); streak=0; } else { correct++; streak++; }
+    tiles[current.n].classList.remove("target");
+    tiles[current.n].classList.add(good?"ok":"ng");
+    reveal(current);
+    markPrompt(good);
+    updateScore();
+    setTimeout(next, good?750:1300);
+  }
+
+  function finish(){
+    var pct = total? Math.round(correct/total*100):0;
+    var medal = pct===100?"🏆":pct>=80?"🥇":pct>=60?"🥈":pct>=40?"🥉":"📘";
+    var msg = pct===100?"パーフェクト！滋賀マスター！":pct>=80?"すばらしい！":pct>=60?"いい調子！":pct>=40?"あと少し！":"くりかえして覚えよう！";
+    var bg=document.createElement("div");
+    bg.className="modal-bg";
+    bg.innerHTML=
+      '<div class="modal" role="dialog" aria-modal="true">'+
+        '<div class="medal">'+medal+'</div>'+
+        '<h3>けっか</h3>'+
+        '<div class="big-score">'+correct+'<small> / '+total+'</small></div>'+
+        '<p>正答率 '+pct+'% ・ '+msg+'</p>'+
+        '<button class="btn-primary" id="againBtn">もう一度</button>'+
+        '<div class="toolbar"><button id="backBtn">設定へもどる</button></div>'+
+      '</div>';
+    document.body.appendChild(bg);
+    $("againBtn").addEventListener("click", function(){ bg.remove(); start(); });
+    $("backBtn").addEventListener("click", function(){ bg.remove(); backToSetup(); });
+    $("againBtn").focus();
+  }
+
+  function backToSetup(){
+    $("game").classList.add("hidden");
+    $("setup").classList.remove("hidden");
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("quitBtn").addEventListener("click", function(){
+    if(confirm("クイズをやめて設定にもどりますか？")) backToSetup();
+  });
+})();
+</script>
